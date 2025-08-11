@@ -25,7 +25,7 @@ catalog.add_module(arcade_k8s)
 @tool_eval()
 def k8nodes_eval_suite() -> EvalSuite:
     suite = EvalSuite(
-        name="k8nodes Tools Evaluation",
+        name="arcade_k8s Tools Evaluation",
         system_message=(
             "You are an AI assistant with access to k8nodes tools. "
             "Use them to help the user with their tasks."
@@ -42,10 +42,6 @@ def k8nodes_eval_suite() -> EvalSuite:
         rubric=rubric,
         critics=[
             SimilarityCritic(critic_field="name", weight=0.5),
-        ],
-        additional_messages=[
-            {"role": "user", "content": "My friend's name is John Doe."},
-            {"role": "assistant", "content": "It is great that you have a friend named John Doe!"},
         ],
     )
 
